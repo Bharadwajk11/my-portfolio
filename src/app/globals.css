@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a0a0a0;
+  --accent: #c4a35a;
+  --accent-light: #e0c878;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Ambient gold gradient glows */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 5%, rgba(196, 163, 90, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 8%, rgba(224, 200, 120, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 10% 40%, rgba(196, 163, 90, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 85% 55%, rgba(138, 115, 64, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 30% 75%, rgba(224, 200, 120, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 40% at 70% 90%, rgba(196, 163, 90, 0.06) 0%, transparent 50%);
+}
+
+/* Subtle noise/grain texture for premium depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent), var(--accent-light));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(196, 163, 90, 0.35);
+  color: #fff;
+}
+
+
+
+/* Premium hover glow for cards */
+@layer utilities {
+  .card-glow {
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .card-glow:hover {
+    box-shadow: 0 0 30px rgba(196, 163, 90, 0.1), 0 0 60px rgba(196, 163, 90, 0.05);
+  }
+}
