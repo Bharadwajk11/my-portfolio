@@ -12,34 +12,44 @@ const navLinks = [
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState("");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("");
 
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50);
-
-            // Active Scroll Spy
-            const sections = navLinks.map(link => link.name.toLowerCase());
-            for (const section of sections) {
-                const el = document.getElementById(section === "expertise" ? "expertise" : section === "vision" ? "vision" : section);
-                if (el) {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top <= 200 && rect.bottom >= 200) {
-                        setActiveSection(section === "expertise" ? "Expertise" : section === "vision" ? "Vision" : section.charAt(0).toUpperCase() + section.slice(1));
-                    }
-                }
-            }
         };
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Track active section
+    useEffect(() => {
+        const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id);
+                    }
+                });
+            },
+            { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+        );
+
+        sectionIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-                ? "py-3 bg-black/60 backdrop-blur-xl shadow-lg shadow-black/20"
-                : "py-8"
+                ? "py-2.5 bg-black/60 backdrop-blur-xl shadow-lg shadow-black/20"
+                : "py-3 md:py-5 bg-gradient-to-b from-black/70 to-transparent"
                 }`}
         >
             <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -47,37 +57,49 @@ export default function Navbar() {
                 <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="flex items-center gap-2 group cursor-pointer"
+                    className="flex items-center gap-3 group cursor-pointer"
                     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 >
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-white/[0.08] to-white/[0.02] border border-white/10 flex items-center justify-center font-bold text-accent shadow-lg shadow-black/20 backdrop-blur-md group-hover:shadow-accent/20 group-hover:border-accent/40 transition-all">
+                    <div className="w-10 h-10 rounded-lg border border-accent/50 bg-accent/10 flex items-center justify-center text-accent text-sm font-semibold tracking-wider transition-all duration-300 group-hover:border-accent group-hover:shadow-[0_0_16px_rgba(196,163,90,0.2)]">
                         BK
                     </div>
-                    <span className="hidden md:block text-sm font-bold tracking-[0.2em] uppercase transition-colors text-white/90 group-hover:text-accent">
-                        Bharadwaj
-                    </span>
+                    <div className="hidden md:flex flex-col">
+                        <span className="text-[13px] font-semibold tracking-[0.15em] uppercase text-gray-200 transition-colors group-hover:text-accent">
+                            Bharadwaj
+                        </span>
+                        <span className="text-[9px] tracking-[0.3em] uppercase text-gray-600">
+                            Portfolio
+                        </span>
+                    </div>
                 </motion.div>
 
                 {/* Desktop Navigation */}
-                <div className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl">
+                <div className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-white/[0.03] border border-white/[0.06]">
                     {navLinks.map((link) => {
-                        const isActive = activeSection === link.name || (activeSection === "" && link.name === "About" && !isScrolled); // Default to About
+                        const isActive = activeSection === link.href.replace("#", "");
                         return (
                             <a
                                 key={link.name}
                                 href={link.href}
-                                className={`px-6 py-2 rounded-full text-xs font-medium tracking-widest uppercase transition-all ${isActive
-                                    ? "bg-white/10 text-white shadow-sm"
-                                    : "text-gray-400 hover:text-white hover:bg-white/5"
+                                className={`relative px-5 py-2 rounded-full text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 ${isActive
+                                    ? "text-accent"
+                                    : "text-gray-500 hover:text-gray-200"
                                     }`}
                             >
-                                {link.name}
+                                {isActive && (
+                                    <motion.div
+                                        layoutId="activeNav"
+                                        className="absolute inset-0 rounded-full bg-accent/[0.08] border border-accent/20"
+                                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                                    />
+                                )}
+                                <span className="relative z-10">{link.name}</span>
                             </a>
                         );
                     })}
                 </div>
 
-                {/* Action Button */}
+                {/* CTA Button */}
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -85,9 +107,9 @@ export default function Navbar() {
                 >
                     <a
                         href="mailto:bharadwajkoppolu@gmail.com"
-                        className="px-6 py-3 rounded-full bg-accent text-black text-xs font-bold tracking-widest uppercase hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-accent/20"
+                        className="relative overflow-hidden px-6 py-2.5 rounded-full bg-accent text-black text-[11px] font-bold tracking-[0.15em] uppercase hover:shadow-[0_0_30px_rgba(196,163,90,0.3)] transition-all duration-300 hover:scale-105 active:scale-95"
                     >
-                        Hire Me
+                        <span className="relative z-10">Hire Me</span>
                     </a>
                 </motion.div>
 
@@ -98,15 +120,15 @@ export default function Navbar() {
                 >
                     <motion.div
                         animate={mobileMenuOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
-                        className="w-6 h-0.5 bg-white"
+                        className="w-5 h-0.5 bg-gray-300 rounded-full"
                     />
                     <motion.div
                         animate={mobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-                        className="w-6 h-0.5 bg-white"
+                        className="w-5 h-0.5 bg-gray-300 rounded-full"
                     />
                     <motion.div
                         animate={mobileMenuOpen ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
-                        className="w-6 h-0.5 bg-white"
+                        className="w-5 h-0.5 bg-gray-300 rounded-full"
                     />
                 </button>
             </div>
@@ -115,24 +137,24 @@ export default function Navbar() {
             <AnimatePresence>
                 {mobileMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
+                        initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="absolute top-full left-0 right-0 bg-dark-100 border-b border-white/10 p-6 md:hidden flex flex-col gap-4 items-center backdrop-blur-3xl"
+                        exit={{ opacity: 0, y: -10 }}
+                        className="absolute top-full left-4 right-4 mt-2 bg-black/80 backdrop-blur-2xl border border-white/[0.06] rounded-2xl p-6 md:hidden flex flex-col gap-4 items-center"
                     >
                         {navLinks.map((link) => (
                             <a
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="text-sm font-bold tracking-widest uppercase text-gray-400 hover:text-accent transition-colors"
+                                className="text-sm font-medium tracking-[0.2em] uppercase text-gray-400 hover:text-accent transition-colors"
                             >
                                 {link.name}
                             </a>
                         ))}
                         <a
                             href="mailto:bharadwajkoppolu@gmail.com"
-                            className="mt-4 px-8 py-4 w-full text-center rounded-full bg-accent text-black text-sm font-bold tracking-widest uppercase shadow-lg shadow-accent/20"
+                            className="mt-2 px-8 py-3 w-full text-center rounded-full bg-accent text-black text-sm font-bold tracking-widest uppercase"
                         >
                             Hire Me
                         </a>
@@ -142,3 +164,4 @@ export default function Navbar() {
         </nav>
     );
 }
+

@@ -70,7 +70,6 @@ export default function ScrollyCanvas() {
 
     // Preload all images
     useEffect(() => {
-        let mounted = true;
         const images: HTMLImageElement[] = [];
         let loadedCount = 0;
 
@@ -78,10 +77,8 @@ export default function ScrollyCanvas() {
             const img = new Image();
             img.src = getFramePath(i);
             img.onload = () => {
-                if (!mounted) return;
                 loadedCount++;
                 setLoadProgress(Math.round((loadedCount / TOTAL_FRAMES) * 100));
-
                 if (loadedCount === TOTAL_FRAMES) {
                     setIsLoading(false);
                 }
@@ -95,10 +92,6 @@ export default function ScrollyCanvas() {
         }
 
         imagesRef.current = images;
-
-        return () => {
-            mounted = false;
-        };
     }, [drawFrame, resizeCanvas]);
 
     // Handle resize
@@ -125,7 +118,29 @@ export default function ScrollyCanvas() {
                     ref={canvasRef}
                     className="absolute inset-0 w-full h-full"
                     style={{ background: "#121212" }}
-                    aria-hidden="true"
+                />
+
+                {/* Netflix-style dark vignette overlays */}
+                {/* Radial vignette — darkens edges, keeps center brighter */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background: "radial-gradient(ellipse 80% 80% at 50% 40%, transparent 30%, rgba(0,0,0,0.55) 100%)",
+                    }}
+                />
+                {/* Bottom gradient — strong fade for text readability + section transition */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background: "linear-gradient(to top, #0a0a0a 0%, rgba(10,10,10,0.85) 15%, rgba(10,10,10,0.3) 40%, transparent 60%)",
+                    }}
+                />
+                {/* Top gradient — very subtle for navbar readability */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background: "linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 12%)",
+                    }}
                 />
                 {/* Loading overlay */}
                 {isLoading && (

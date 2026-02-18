@@ -11,13 +11,11 @@ const screens = [
     { src: "/projects/mouldingpro/moulds.jpg", label: "Moulds" },
 ];
 
-import { Timer, TrendingDown, Activity, Zap, AlertTriangle, CheckCircle2 } from "lucide-react";
-
 const benefits = [
-    { icon: <Timer className="w-5 h-5 text-accent" />, text: "40% Faster Data Entry" },
-    { icon: <TrendingDown className="w-5 h-5 text-emerald-400" />, text: "Reduced Material Waste" },
-    { icon: <Activity className="w-5 h-5 text-blue-400" />, text: "Real-Time Dashboard" },
-    { icon: <Zap className="w-5 h-5 text-yellow-400" />, text: "Zero Training Needed" },
+    { icon: "⏱️", text: "40% Faster Data Entry" },
+    { icon: "📉", text: "Reduced Material Waste" },
+    { icon: "📊", text: "Real-Time Dashboard" },
+    { icon: "💡", text: "Zero Training Needed" },
 ];
 
 const techStack = ["React", "Vite", "Tailwind CSS", "Node.js", "Firebase", "Chart.js"];
@@ -41,14 +39,6 @@ export default function Projects() {
         return () => clearInterval(interval);
     }, [next]);
 
-    // Preload project images
-    useEffect(() => {
-        screens.forEach((screen) => {
-            const img = new Image();
-            img.src = screen.src;
-        });
-    }, []);
-
     return (
         <section id="projects" className="relative py-20 px-6 md:px-12 lg:px-20 border-t border-white/5 overflow-hidden">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-accent/[0.03] rounded-full blur-[120px] pointer-events-none" />
@@ -63,7 +53,7 @@ export default function Projects() {
                     className="mb-12"
                 >
                     <p className="text-sm font-medium tracking-[0.25em] uppercase text-accent mb-3">Featured Case Study</p>
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+                    <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
                         MouldingPro{" "}
                         <span className="bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent">Enterprise</span>
                     </h2>
@@ -151,15 +141,13 @@ export default function Projects() {
                         {/* Problem → Solution compact */}
                         <div className="space-y-3">
                             <div className="p-4 rounded-xl border border-red-500/10 bg-red-500/[0.02]">
-                                <p className="text-xs text-gray-400 leading-relaxed flex gap-2">
-                                    <span className="text-red-400 font-bold flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" /> Problem:</span>
-                                    <span>Factory data logged on paper. No real-time visibility. Quality issues detected too late &mdash; causing waste and downtime.</span>
+                                <p className="text-xs text-gray-400 leading-relaxed">
+                                    <span className="text-red-400 font-bold">🚨 Problem:</span> Factory data logged on paper. No real-time visibility. Quality issues detected too late &mdash; causing waste and downtime.
                                 </p>
                             </div>
                             <div className="p-4 rounded-xl border border-emerald-500/10 bg-emerald-500/[0.02]">
-                                <p className="text-xs text-gray-400 leading-relaxed flex gap-2">
-                                    <span className="text-emerald-400 font-bold flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5" /> Solution:</span>
-                                    <span>One elegant app replaces everything. Smart auto-fill, live calculations, real-time dashboard with instant quality alerts.</span>
+                                <p className="text-xs text-gray-400 leading-relaxed">
+                                    <span className="text-emerald-400 font-bold">✅ Solution:</span> One elegant app replaces everything. Smart auto-fill, live calculations, real-time dashboard with instant quality alerts.
                                 </p>
                             </div>
                         </div>
@@ -167,8 +155,8 @@ export default function Projects() {
                         {/* Benefits */}
                         <div className="grid grid-cols-2 gap-2">
                             {benefits.map((b, i) => (
-                                <div key={i} className="flex items-center gap-2 p-3 rounded-xl bg-white/[0.015] border border-white/5 text-xs text-gray-400 card-glow hover:bg-white/[0.03] hover:border-accent/20 transition-all cursor-default">
-                                    <span className="text-base flex-shrink-0">{b.icon}</span>
+                                <div key={i} className="flex items-center gap-2 p-3 rounded-xl bg-white/[0.015] border border-white/5 text-xs text-gray-400">
+                                    <span className="text-base">{b.icon}</span>
                                     <span>{b.text}</span>
                                 </div>
                             ))}

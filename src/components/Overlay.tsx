@@ -69,15 +69,15 @@ export default function Overlay() {
                         animate={{ scale: 1 }}
                         transition={{ duration: 1.2, ease: "easeOut" }}
                     >
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4">
-                            <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+                        <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4">
+                            <span className="text-shimmer">
                                 Bharadwaj Koppolu
                             </span>
                         </h1>
                         <div className="flex items-center justify-center gap-3 mt-4">
                             <span className="h-px w-8 bg-accent/60" />
                             <p className="text-lg md:text-xl text-accent font-light tracking-[0.3em] uppercase">
-                                Full Stack Developer & AI Specialist
+                                Web Developer & AI Automation Expert
                             </p>
                             <span className="h-px w-8 bg-accent/60" />
                         </div>
@@ -93,19 +93,16 @@ export default function Overlay() {
             >
                 <div className="max-w-3xl">
                     <p className="text-sm font-medium tracking-[0.25em] uppercase text-accent mb-4">
-                        My Approach
+                        What I Do
                     </p>
-                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
-                        I bridge business{" "}
+                    <h2 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
+                        Stunning websites.{" "}
                         <span className="bg-gradient-to-r from-accent-light to-accent bg-clip-text text-transparent">
-                            workflows
+                            Smart automation.
                         </span>
-                        <br />
-                        with intelligent tech.
                     </h2>
                     <p className="mt-6 text-base md:text-lg text-gray-400 max-w-lg leading-relaxed">
-                        From complex ERP systems to streamlined automation. I build full-stack
-                        solutions that solve real-world problems.
+                        I build premium websites that convert visitors into customers &mdash; and AI-powered workflows using n8n &amp; Claude that eliminate repetitive work.
                     </p>
                 </div>
             </OverlaySection>
@@ -118,19 +115,18 @@ export default function Overlay() {
             >
                 <div className="max-w-2xl">
                     <p className="text-sm font-medium tracking-[0.25em] uppercase text-accent mb-4">
-                        Vibecoding
+                        Why Clients Choose Me
                     </p>
-                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
+                    <h2 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
                         Fast.{" "}
                         <span className="bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent">
-                            Effective.
+                            Reliable.
                         </span>
                         <br />
-                        Trendy.
+                        Results-driven.
                     </h2>
                     <p className="mt-6 text-base md:text-lg text-gray-400 max-w-md leading-relaxed ml-auto">
-                        Combining the power of AI tools with robust engineering to deliver
-                        high-impact results at speed.
+                        From concept to deployment in record time. I leverage cutting-edge AI tools and modern frameworks to deliver projects that exceed expectations.
                     </p>
                 </div>
             </OverlaySection>

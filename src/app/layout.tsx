@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import Navbar from "../components/Navbar";
+import SpotlightCursor from "../components/SpotlightCursor";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const outfit = Outfit({ subsets: ["latin"], display: "swap", variable: "--font-outfit" });
 
 export const metadata: Metadata = {
-    title: "Bharadwaj Koppolu | Full Stack Developer & AI Specialist",
-    description: "Personal portfolio of Bharadwaj Koppolu, specializing in web development, AI automation, and ERP systems.",
-    icons: {
-        icon: "/icon.svg",
-    },
+    title: "Bharadwaj Koppolu | Web Developer & AI Automation Expert",
+    description: "I build stunning websites and intelligent AI automation workflows using n8n & Claude Code. Premium web development and workflow automation for businesses.",
+};
+
+export const viewport = {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover" as const,
 };
 
 export default function RootLayout({
@@ -21,7 +26,8 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="scroll-smooth">
-            <body className={inter.className}>
+            <body className={`${inter.variable} ${outfit.variable} font-sans`}>
+                <SpotlightCursor />
                 <Navbar />
                 {children}
             </body>

@@ -62,7 +62,7 @@ export default function Footer() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8"
+                        className="font-heading text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8"
                     >
                         Got a project in mind?{" "}
                         <span className="bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent">
@@ -76,7 +76,7 @@ export default function Footer() {
                         transition={{ delay: 0.2 }}
                         className="text-gray-500 text-lg max-w-xl mx-auto mb-10 leading-relaxed"
                     >
-                        Whether you need an enterprise app, AI-powered automation, or a stunning web experience &mdash; I&apos;m ready to build it.
+                        Whether you need a premium website, AI-powered workflow automation, or a full-stack SaaS product &mdash; I&apos;m ready to build it.
                     </motion.p>
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -87,13 +87,13 @@ export default function Footer() {
                     >
                         <a
                             href="mailto:bharadwajkoppolu@gmail.com"
-                            className="px-8 py-4 rounded-full bg-accent text-black text-sm font-bold tracking-widest uppercase hover:bg-white transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-accent/20"
+                            className="px-8 py-3.5 rounded-full bg-accent text-black text-[13px] font-bold tracking-[0.15em] uppercase hover:shadow-[0_0_30px_rgba(196,163,90,0.3)] transition-all duration-300 hover:scale-105 active:scale-95"
                         >
                             Start a Conversation
                         </a>
                         <a
                             href="#projects"
-                            className="px-8 py-4 rounded-full border border-white/10 text-sm font-bold tracking-widest uppercase text-gray-400 hover:text-white hover:border-white/30 transition-all"
+                            className="px-8 py-3.5 rounded-full border border-white/10 text-[13px] font-bold tracking-[0.15em] uppercase text-gray-400 hover:text-white hover:border-accent/30 transition-all duration-300 hover:scale-105 active:scale-95"
                         >
                             View My Work
                         </a>
@@ -109,12 +109,12 @@ export default function Footer() {
                         {/* Brand */}
                         <div>
                             <div className="flex items-center gap-3 mb-6">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-white/[0.08] to-white/[0.02] border border-white/10 flex items-center justify-center font-bold text-accent shadow-lg shadow-black/20 backdrop-blur-md">
+                                <div className="w-10 h-10 rounded-lg border border-accent/50 bg-accent/10 flex items-center justify-center text-accent text-sm font-semibold tracking-wider">
                                     BK
                                 </div>
                                 <div>
-                                    <p className="font-bold text-sm tracking-wide">Bharadwaj Koppolu</p>
-                                    <p className="text-[10px] text-gray-600 tracking-widest uppercase">Full Stack &middot; AI &middot; Automation</p>
+                                    <p className="font-heading font-bold text-sm tracking-wide">Bharadwaj Koppolu</p>
+                                    <p className="text-[9px] text-gray-600 tracking-[0.3em] uppercase">Full Stack &middot; AI &middot; Automation</p>
                                 </div>
                             </div>
                             <p className="text-gray-600 text-sm leading-relaxed max-w-xs">

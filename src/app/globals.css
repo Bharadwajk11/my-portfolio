@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: #000;
 }
 
 body {
@@ -80,9 +81,72 @@ body > * {
   color: #fff;
 }
 
+/* ═══════════════════════════════════════════
+   PREMIUM ANIMATIONS & UTILITIES
+   ═══════════════════════════════════════════ */
 
+/* 1. Animated gradient shimmer text */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
 
-/* Premium hover glow for cards */
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #f5f5f5 0%,
+    #f5f5f5 35%,
+    var(--accent-light) 50%,
+    #f5f5f5 65%,
+    #f5f5f5 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* 2. Subtle border glow on hover */
+.gradient-border {
+  position: relative;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.gradient-border:hover {
+  border-color: rgba(196, 163, 90, 0.3);
+  box-shadow: 
+    0 0 0 1px rgba(196, 163, 90, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. Subtle lift hover effect */
+.card-tilt {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card-tilt:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* 4. Infinite marquee/ticker */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* 5. Premium hover glow for cards */
 @layer utilities {
   .card-glow {
     transition: box-shadow 0.4s ease, border-color 0.4s ease;
@@ -91,3 +155,18 @@ body > * {
     box-shadow: 0 0 30px rgba(196, 163, 90, 0.1), 0 0 60px rgba(196, 163, 90, 0.05);
   }
 }
+
+/* 6. Cursor spotlight */
+.spotlight-cursor {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle, rgba(196, 163, 90, 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
