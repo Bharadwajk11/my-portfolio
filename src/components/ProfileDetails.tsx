@@ -13,8 +13,18 @@ const containerVariants = {
 };
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    hidden: { opacity: 0, y: 30, scale: 0.95 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: {
+            type: "spring",
+            stiffness: 50,
+            damping: 20,
+            mass: 1
+        }
+    },
 };
 
 /* Animated counter hook */
@@ -123,10 +133,10 @@ export default function ProfileDetails() {
             {/* About Me */}
             <motion.div
                 id="about"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ type: "spring", stiffness: 50, damping: 20 }}
                 className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
             >
                 <div>
@@ -164,10 +174,10 @@ export default function ProfileDetails() {
 
             {/* Professional Experience */}
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ type: "spring", stiffness: 50, damping: 20 }}
             >
                 <div className="mb-12">
                     <p className="text-sm font-medium tracking-[0.25em] uppercase text-accent mb-4">
@@ -260,10 +270,10 @@ export default function ProfileDetails() {
             {/* Technical Skills — Marquee */}
             <motion.div
                 id="expertise"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ type: "spring", stiffness: 50, damping: 20 }}
             >
                 <div className="text-center mb-16">
                     <p className="text-sm font-medium tracking-[0.25em] uppercase text-accent mb-4">
@@ -332,10 +342,10 @@ export default function ProfileDetails() {
 
             {/* Services — Staggered + Tilt */}
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ type: "spring", stiffness: 50, damping: 20 }}
             >
                 <h2 className="font-heading text-3xl md:text-5xl font-bold mb-12 text-center">What I Offer</h2>
                 <motion.div
@@ -400,10 +410,10 @@ function StatsSection() {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ type: "spring", stiffness: 50, damping: 20 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-6"
         >
             {stats.map((stat, i) => (

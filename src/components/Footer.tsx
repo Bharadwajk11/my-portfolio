@@ -50,18 +50,19 @@ export default function Footer() {
                 <div className="absolute inset-0 bg-gradient-to-r from-accent/[0.04] via-transparent to-accent/[0.04] pointer-events-none" />
                 <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-24 text-center">
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ type: "spring", stiffness: 50, damping: 20 }}
                         className="text-sm font-medium tracking-[0.25em] uppercase text-accent mb-6"
                     >
                         Let&apos;s Work Together
                     </motion.p>
                     <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
+                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ type: "spring", stiffness: 50, damping: 20, delay: 0.1 }}
                         className="font-heading text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-8"
                     >
                         Got a project in mind?{" "}
@@ -70,19 +71,19 @@ export default function Footer() {
                         </span>
                     </motion.h2>
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
+                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ type: "spring", stiffness: 50, damping: 20, delay: 0.2 }}
                         className="text-gray-500 text-lg max-w-xl mx-auto mb-10 leading-relaxed"
                     >
                         Whether you need a premium website, AI-powered workflow automation, or a full-stack SaaS product &mdash; I&apos;m ready to build it.
                     </motion.p>
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.3 }}
+                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ type: "spring", stiffness: 50, damping: 20, delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-4 justify-center"
                     >
                         <a
@@ -114,23 +115,23 @@ export default function Footer() {
                                 </div>
                                 <div>
                                     <p className="font-heading font-bold text-sm tracking-wide">Bharadwaj Koppolu</p>
-                                    <p className="text-[9px] text-gray-600 tracking-[0.3em] uppercase">Full Stack &middot; AI &middot; Automation</p>
+                                    <p className="text-[9px] text-gray-500 tracking-[0.3em] uppercase">Web Dev &middot; AI &middot; Automation</p>
                                 </div>
                             </div>
-                            <p className="text-gray-600 text-sm leading-relaxed max-w-xs">
-                                Building enterprise-grade applications that solve real business problems with clean code and thoughtful design.
+                            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+                                Building premium websites and intelligent AI automation workflows that help businesses grow and work smarter.
                             </p>
                         </div>
 
                         {/* Quick Links */}
                         <div>
-                            <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-5">Navigation</p>
-                            <ul className="space-y-3">
+                            <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">Navigation</p>
+                            <ul className="space-y-4">
                                 {quickLinks.map((link) => (
                                     <li key={link.name}>
                                         <a
                                             href={link.href}
-                                            className="text-sm text-gray-500 hover:text-accent transition-colors"
+                                            className="text-sm text-gray-400 hover:text-accent transition-colors"
                                         >
                                             {link.name}
                                         </a>
@@ -141,15 +142,15 @@ export default function Footer() {
 
                         {/* Connect */}
                         <div>
-                            <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-5">Connect</p>
-                            <div className="flex gap-3 mb-6">
+                            <p className="text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-6">Connect</p>
+                            <div className="flex gap-4 mb-8">
                                 {socials.map((social) => (
                                     <a
                                         key={social.name}
                                         href={social.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-500 hover:text-accent hover:border-accent/30 transition-all"
+                                        className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-400 hover:text-accent hover:border-accent/30 transition-all"
                                         aria-label={social.name}
                                     >
                                         {social.icon}
@@ -158,7 +159,7 @@ export default function Footer() {
                             </div>
                             <a
                                 href="mailto:bharadwajkoppolu@gmail.com"
-                                className="text-sm text-gray-600 hover:text-accent transition-colors"
+                                className="text-sm text-gray-400 hover:text-accent transition-colors"
                             >
                                 bharadwajkoppolu@gmail.com
                             </a>

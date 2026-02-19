@@ -62,7 +62,7 @@ export default function Overlay() {
         <div
             ref={containerRef}
             className="absolute inset-0 z-10"
-            style={{ height: "500vh" }}
+            style={{ height: "800vh" }}
         >
             {/* Master wrapper that hides all fixed overlays when past hero */}
             <motion.div style={{ opacity: masterOpacity, position: "fixed", inset: 0, zIndex: 10, pointerEvents: "none" }}>

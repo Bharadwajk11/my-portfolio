@@ -112,7 +112,7 @@ export default function ScrollyCanvas() {
     });
 
     return (
-        <div ref={containerRef} className="relative" style={{ height: "500vh" }}>
+        <div ref={containerRef} className="relative" style={{ height: "800vh" }}>
             <div className="sticky top-0 h-screen w-full overflow-hidden">
                 <canvas
                     ref={canvasRef}
